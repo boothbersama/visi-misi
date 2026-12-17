@@ -1,1 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Kami — Booth-B</title>
+<style>
+  :root{
+    --hijau:#0f7b5f; --hijau-muda:#e6f4ef; --kuning:#f5b301;
+    --gelap:#12211c; --abu:#6b7c76; --putih:#fff; --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--gelap);background:#fff;line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px;}
 
+  /* NAVBAR */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e8efec;}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;}
+  .logo-icon{width:38px;height:38px;border-radius:12px;background:var(--hijau);display:grid;place-items:center;color:#fff;font-size:1.05rem;}
+  .nav-links{display:flex;gap:26px;font-size:.92rem;font-weight:500;color:var(--abu);}
+  .nav-links a:hover{color:var(--hijau);}
+  .btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.2s;border:none;cursor:pointer;}
+  .btn-primary{background:var(--hijau);color:#fff;}
+  .btn-primary:hover{background:#0b5f49;}
+  .btn-outline{background:transparent;color:var(--hijau);border:1.5px solid var(--hijau);}
+  .btn-outline:hover{background:var(--hijau-muda);}
+
+  /* HERO */
+  .page-head{
+    padding:64px 0 44px;
+    background:radial-gradient(800px 380px at 85% -10%,#d8f0e8 0%,transparent 60%),
+               radial-gradient(500px 260px at 0% 100%,#fdf3d6 0%,transparent 55%);
+  }
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--hijau-muda);color:var(--hijau);padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:18px;}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--kuning);}
+  h1{font-size:2.6rem;letter-spacing:-1.3px;font-weight:800;margin-bottom:12px;}
+  h1 span{color:var(--hijau);}
+  .page-head p{color:var(--abu);max-width:600px;font-size:1.05rem;}
+
+  section{padding:60px 0;}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 40px;}
+  .section-head h2{font-size:1.9rem;letter-spacing:-1px;font-weight:800;margin-bottom:8px;}
+  .section-head p{color:var(--abu);font-size:.96rem;}
+
+  /* VISI */
+  .visi-box{
+    background:linear-gradient(135deg,var(--hijau),#0b5f49);
+    border-radius:22px;padding:38px 36px;color:#fff;
+    position:relative;overflow:hidden;
+  }
+  .visi-box::before{
+    content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;
+    border-radius:50%;background:rgba(245,179,1,.15);
+  }
+  .visi-box::after{
+    content:"";position:absolute;bottom:-70px;left:-40px;width:160px;height:160px;
+    border-radius:50%;background:rgba(255,255,255,.06);
+  }
+  .visi-box .label{position:relative;z-index:1;font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;opacity:.8;margin-bottom:8px;}
+  .visi-box p{position:relative;z-index:1;font-size:1.3rem;font-weight:700;line-height:1.5;letter-spacing:-.3px;}
+
+  /* MISI */
+  .misi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px;}
+  .misi-item{
+    background:#fff;border:1px solid #e8efec;border-radius:16px;padding:22px;
+    display:flex;gap:14px;align-items:flex-start;transition:.25s;
+  }
+  .misi-item:hover{transform:translateY(-3px);box-shadow:0 16px 36px -18px rgba(15,123,95,.28);border-color:#cfe9e0;}
+  .misi-num{
+    width:36px;height:36px;border-radius:11px;background:var(--hijau-muda);
+    color:var(--hijau);display:grid;place-items:center;font-weight:800;font-size:.9rem;flex-shrink:0;
+  }
+  .misi-item h3{font-size:.98rem;margin-bottom:4px;}
+  .misi-item p{font-size:.86rem;color:var(--abu);}
+
+  /* CERITA */
+  .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;}
+  .story-text h2{font-size:1.7rem;letter-spacing:-.8px;font-weight:800;margin-bottom:12px;}
+  .story-text p{color:var(--abu);font-size:.95rem;margin-bottom:14px;}
+  .story-text p b{color:var(--gelap);}
+  .story-quote{
+    background:#f8fbfa;border-left:4px solid var(--hijau);
+    padding:16px 20px;border-radius:0 12px 12px 0;
+    font-style:italic;color:var(--gelap);font-size:.92rem;margin-top:8px;
+  }
+  .story-visual{
+    background:linear-gradient(135deg,#0f7b5f,#37a382 55%,#f5b301);
+    border-radius:22px;height:280px;
+    display:grid;place-items:center;color:#fff;font-size:5rem;
+    position:relative;overflow:hidden;
+    box-shadow:0 24px 60px -20px rgba(15,123,95,.4);
+  }
+  .story-visual::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);
+  }
+
+  /* NILAI */
+  .values-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .value-card{
+    background:#fff;border:1px solid #e8efec;border-radius:16px;
+    padding:22px 16px;text-align:center;transition:.25s;
+  }
+  .value-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px -18px rgba(15,123,95,.28);border-color:#cfe9e0;}
+  .value-emoji{font-size:1.7rem;margin-bottom:10px;}
+  .value-card h3{font-size:.92rem;margin-bottom:4px;}
+  .value-card p{font-size:.78rem;color:var(--abu);}
+
+  /* TIM */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .team-card{
+    background:#fff;border:1px solid #e8efec;border-radius:18px;
+    padding:26px;text-align:center;transition:.25s;
+  }
+  .team-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(15,123,95,.28);border-color:#cfe9e0;}
+  .team-avatar{
+    width:76px;height:76px;border-radius:50%;margin:0 auto 14px;
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;
+  }
+  .team-card h3{font-size:1.02rem;margin-bottom:2px;}
+  .team-card .role{font-size:.8rem;color:var(--hijau);font-weight:600;margin-bottom:10px;}
+  .team-card p{font-size:.84rem;color:var(--abu);}
+
+  /* DAMPAK */
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .impact-card{
+    background:#fff;border:1px solid #e8efec;border-radius:16px;
+    padding:24px;text-align:center;
+  }
+  .impact-card strong{display:block;font-size:2rem;font-weight:800;color:var(--hijau);letter-spacing:-1px;}
+  .impact-card span{font-size:.82rem;color:var(--abu);}
+
+  /* CTA */
+  .cta-banner{
+    background:linear-gradient(135deg,var(--hijau),#0b5f49);
+    border-radius:22px;padding:44px 38px;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  }
+  .cta-banner h2{font-size:1.6rem;letter-spacing:-.8px;margin-bottom:6px;}
+  .cta-banner p{opacity:.85;max-width:420px;font-size:.94rem;}
+  .cta-banner .btn{background:#fff;color:var(--hijau);}
+  .cta-banner .btn:hover{background:#f0f8f5;}
+
+  /* FOOTER */
+  footer{background:var(--gelap);color:#c9d6d1;padding:44px 0 24px;margin-top:20px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:30px;}
+  footer h4{color:#fff;font-size:.92rem;margin-bottom:12px;}
+  footer a{display:block;font-size:.86rem;margin-bottom:8px;opacity:.8;}
+  footer a:hover{opacity:1;color:#fff;}
+  .footer-brand p{font-size:.86rem;opacity:.75;max-width:260px;margin-top:10px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:.8rem;opacity:.6;text-align:center;}
+
+  @media(max-width:900px){
+    h1{font-size:2.1rem;}
+    .story-grid{grid-template-columns:1fr;}
+    .misi-grid{grid-template-columns:1fr;}
+    .values-grid{grid-template-columns:repeat(2,1fr);}
+    .team-grid{grid-template-columns:1fr 1fr;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+  @media(max-width:560px){
+    h1{font-size:1.8rem;}
+    .values-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .cta-banner{padding:30px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo"><span class="logo-icon">🏪</span> Booth-B</a>
+    <nav class="nav-links">
+      <a href="#visi">Visi & Misi</a>
+      <a href="#cerita">Cerita Kami</a>
+      <a href="#nilai">Nilai</a>
+      <a href="#tim">Tim</a>
+      <a href="#dampak">Dampak</a>
+    </nav>
+    <a href="http://localhost:8158/Gabung.html" class="btn btn-primary">Gabung</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="page-head">
+  <div class="container">
+    <div class="badge"><span class="dot"></span> Tentang Booth-B</div>
+    <h1>Booth UMKM <span>dimiliki bersama</span>, tumbuh bersama.</h1>
+    <p>Booth-B adalah platform patungan booth UMKM skala mikro. Kami percaya usaha kecil bisa tumbuh lebih cepat bila modal, pengelolaan, dan risiko dibagi bersama secara adil dan transparan.</p>
+  </div>
+</div>
+
+<!-- VISI MISI -->
+<section id="visi">
+  <div class="container">
+    <div class="section-head">
+      <h2>Visi & Misi</h2>
+      <p>Arah dan komitmen kami dalam membangun ekosistem booth UMKM.</p>
+    </div>
+
+    <div class="visi-box">
+      <div class="label">Visi</div>
+      <p>Menjadi platform patungan UMKM yang paling mudah diakses, transparan, dan berdampak nyata — agar setiap orang bisa ikut memiliki booth usaha kecil, dan setiap booth kecil bisa tumbuh bersama.</p>
+    </div>
+
+    <div class="misi-grid">
+      <div class="misi-item">
+        <div class="misi-num">1</div>
+        <div><h3>Membuka Akses Investasi UMKM</h3><p>Memungkinkan siapa saja ikut memiliki booth usaha kecil mulai dari Rp500 ribu, tanpa perlu modal besar.</p></div>
+      </div>
+      <div class="misi-item">
+        <div class="misi-num">2</div>
+        <div><h3>Menjaga Transparansi Penuh</h3><p>Melaporkan penjualan, biaya, dan bagi hasil secara terbuka dan real-time kepada semua investor.</p></div>
+      </div>
+      <div class="misi-item">
+        <div class="misi-num">3</div>
+        <div><h3>Mengangkat Pengelola Lokal</h3><p>Memberi porsi 20% laba kepada pemilik UMKM agar termotivasi menjaga kualitas dan tumbuh mandiri.</p></div>
+      </div>
+      <div class="misi-item">
+        <div class="misi-num">4</div>
+        <div><h3>Membangun Klaster Mikro yang Sehat</h3><p>Mengelola patungan dalam kelompok kecil (5–8 investor, 1–3 booth) agar mudah dipantau dan dikendalikan.</p></div>
+      </div>
+      <div class="misi-item">
+        <div class="misi-num">5</div>
+        <div><h3>Menyiapkan Cadangan & Risiko</h3><p>Menyisihkan 10% laba untuk cadangan operasional dan perawatan booth.</p></div>
+      </div>
+      <div class="misi-item">
+        <div class="misi-num">6</div>
+        <div><h3>Mengedukasi Investor Pemula</h3><p>Menyediakan rencana usaha, laporan rutin, dan pertemuan investor agar setiap patungan berbasis pemahaman, bukan spekulasi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERITA -->
+<section id="cerita" style="background:#f8fbfa;">
+  <div class="container story-grid">
+    <div class="story-text">
+      <h2>Cerita di Balik Booth-B</h2>
+      <p>Semua dimulai dari pertanyaan sederhana: <b>kenapa usaha kecil sulit tumbuh, dan kenapa orang biasa sulit ikut berinvestasi di usaha nyata?</b></p>
+      <p>Booth-B lahir dari pengalaman melihat banyak booth UMKM di pinggir jalan yang ramai pembeli tetapi kekurangan modal untuk menambah peralatan, stok, atau memperbaiki tempat. Di sisi lain, banyak orang ingin ikut berinvestasi di usaha nyata — tetapi modalnya kecil dan tak punya waktu mengelola.</p>
+      <p>Kami menjembatani keduanya lewat <b>klaster mikro</b>: beberapa investor patungan membiayai satu booth, pengelola booth tetap menjalankan usahanya, dan laba dibagi dengan skema yang jelas — <b>70% investor, 20% pengelola, 10% cadangan</b>.</p>
+      <div class="story-quote">"Kami tidak ingin menjadi platform besar yang jauh dari booth. Kami ingin mulai dari yang kecil, dekat, dan bisa dipantau bersama." — Mas Ucup, Founder</div>
+    </div>
+    <div class="story-visual">🏪</div>
+  </div>
+</section>
+
+<!-- NILAI -->
+<section id="nilai">
+  <div class="container">
+    <div class="section-head">
+      <h2>Nilai-Nilai Kami</h2>
+      <p>Lima prinsip yang kami pegang dalam setiap klaster.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-emoji">🔍</div>
+        <h3>Transparan</h3>
+        <p>Semua angka terbuka untuk investor.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-emoji">⚖️</div>
+        <h3>Adil</h3>
+        <p>Porsi modal = porsi hasil.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-emoji">🌱</div>
+        <h3>Berdampak</h3>
+        <p>UMKM lokal tumbuh, investor untung.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-emoji">🤝</div>
+        <h3>Kolaboratif</h3>
+        <p>Patungan kecil, kekuatan bersama.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-emoji">🛡️</div>
+        <h3>Hati-hati</h3>
+        <p>Cadangan & risiko selalu dihitung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIM -->
+<section id="tim" style="background:#f8fbfa;">
+  <div class="container">
+    <div class="section-head">
+      <h2>Tim Booth-B</h2>
+      <p>Orang-orang di balik klaster mikro yang transparan.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0f7b5f,#37a382);">MU</div>
+        <h3>Mas Ucup</h3>
+        <div class="role">Founder & CEO</div>
+        <p>Merancang skema klaster mikro dan menjaga hubungan dengan investor dan pengelola booth.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#f5b301,#e08e00);">RW</div>
+        <h3>Rina Wulandari</h3>
+        <div class="role">Pengelola Booth</div>
+        <p>Menjalankan operasional harian Booth Kopi Senja dan melaporkan penjualan mingguan.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#2b6cb0,#4a90d9);">DP</div>
+        <h3>Dwi Prasetyo</h3>
+        <div class="role">Analis & Keuangan</div>
+        <p>Menghitung proyeksi, menyusun rencana usaha, dan mengaudit cadangan klaster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAMPAK -->
+<section id="dampak">
+  <div class="container">
+    <div class="section-head">
+      <h2>Dampak yang Kami Kejar</h2>
+      <p>Ukuran keberhasilan bukan sekadar untung, tetapi juga UMKM yang tumbuh.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card"><strong>8</strong><span>Investor per klaster</span></div>
+      <div class="impact-card"><strong>1–3</strong><span>Booth dibiayai</span></div>
+      <div class="impact-card"><strong>70:20:10</strong><span>Skema bagi hasil</span></div>
+      <div class="impact-card"><strong>±6 bln</strong><span>Estimasi balik modal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Mau jadi bagian dari cerita Booth-B?</h2>
+        <p>Gabung klaster mikro berikutnya, atau ajukan booth UMKM Anda untuk dibiayai bersama.</p>
+      </div>
+      <a href="http://localhost:8158/Gabung.html" class="btn">Gabung Sekarang →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;"><span class="logo-icon">🏪</span> Booth-B</div>
+        <p>Platform patungan booth UMKM skala mikro. Dimiliki bersama, tumbuh bersama.</p>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <a href="#visi">Visi & Misi</a>
+        <a href="#cerita">Cerita Kami</a>
+        <a href="#tim">Tim</a>
+      </div>
+      <div>
+        <h4>Klaster</h4>
+        <a href="rencana-usaha.html">Rencana Usaha</a>
+        <a href="pertemuan-investor.html">Pertemuan Investor</a>
+        <a href="http://localhost:8158/Gabung.html">Gabung</a>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Hubungi Kami</a>
+        <a href="#">Kebijakan Privasi</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Booth-B. Investasi mengandung risiko. Baca ketentuan sebelum berinvestasi.
+    </div>
+  </div>
+</footer>
+
+</body>
+        </html>
